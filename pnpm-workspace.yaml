@@ -6,3 +6,10 @@ minimumReleaseAgeExclude:
 
 allowBuilds:
   esbuild: true
+
+# Enzonic packages the app into /var/task and does not preserve pnpm symlinks.
+# The isolated linker keeps @swc/helpers (a transitive dep of next) only inside
+# node_modules/.pnpm, so it was missing from the artifact and Next died on
+# require("@swc/helpers/_/_interop_require_default") before it listened on 3000.
+# A hoisted tree is real directories only, so every copy strategy keeps it.
+nodeLinker: hoisted

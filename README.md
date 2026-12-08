@@ -45,6 +45,24 @@ pnpm dev
 
 The service expects its Supabase, OtakuNaija, and proxy signing environment variables to be configured in the project environment. Never commit secrets to the repository.
 
+### Builds on Enzonic
+
+Enzonic restores a local build cache before installing. When that cache holds a
+partial `node_modules`, pnpm reads `node_modules/.modules.yaml`, decides the
+lockfile is already satisfied, and skips installing, so `pnpm run build` dies with
+`sh: 1: next: not found`. `scripts/verify-install.mjs` runs first in the build
+script, checks the entries the build and server actually load (`next` and its CLI,
+the `.bin` link, `@swc/helpers/_/_interop_require_default`, the Tailwind and React
+packages), and throws the tree away and reinstalls once when any are missing.
+Clearing the build cache in the Enzonic project settings also fixes it; the guard
+means it cannot fail the deploy again either way.
+
+Run it on its own to see what a tree is missing, without changing anything:
+
+```bash
+node scripts/verify-install.mjs --check
+```
+
 ## API notes
 
 - Proxy URLs are signed with `PROXY_SIGNING_SECRET` and expire after four hours.

@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@swc/helpers": "^0.5.23",
     "@base-ui/react": "^1.5.0",
     "@supabase/supabase-js": "^2.117.2",
     "@vercel/analytics": "1.6.1",
